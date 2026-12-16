@@ -1,0 +1,756 @@
+{
+  "generated": "2026-12-17",
+  "generator": "pipeline/build_rivers.py",
+  "source": "OpenStreetMap contributors (ODbL 1.0) via Wikidata P402",
+  "rivers": [
+    {
+      "id": "godavari",
+      "name": "Godavari River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/godavari.geojson",
+      "lengthKmInMaharashtra": 762.3,
+      "parts": 14,
+      "gapsKm": [
+        2.0,
+        2.2,
+        2.3,
+        2.8,
+        7.3,
+        7.4,
+        474.5
+      ]
+    },
+    {
+      "id": "mulamutha",
+      "name": "Mula-Mutha River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/mulamutha.geojson",
+      "lengthKmInMaharashtra": 70.5,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "kalu",
+      "name": "Kalu River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "kundalika",
+      "name": "Kundalika River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "mithi",
+      "name": "Mithi River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/mithi.geojson",
+      "lengthKmInMaharashtra": 17.7,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "morna",
+      "name": "Morna River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "mula",
+      "name": "Mula River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/mula.geojson",
+      "lengthKmInMaharashtra": 57.2,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "mutha",
+      "name": "Mutha River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/mutha.geojson",
+      "lengthKmInMaharashtra": 28.5,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "nag",
+      "name": "Nag River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/nag.geojson",
+      "lengthKmInMaharashtra": 71.5,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "nira",
+      "name": "Nira River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/nira.geojson",
+      "lengthKmInMaharashtra": 160.1,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "vel",
+      "name": "Vel River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/vel.geojson",
+      "lengthKmInMaharashtra": 66.3,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "waldhuni",
+      "name": "Waldhuni River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "bhima",
+      "name": "Bhima (Chandrabhaga) River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/bhima.geojson",
+      "lengthKmInMaharashtra": 515.1,
+      "parts": 53,
+      "gapsKm": [
+        2.4,
+        272.9
+      ]
+    },
+    {
+      "id": "wainganga",
+      "name": "Wainganga River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/wainganga.geojson",
+      "lengthKmInMaharashtra": 329.5,
+      "parts": 13,
+      "gapsKm": [
+        2.2,
+        2.3,
+        2.5,
+        2.6,
+        2.7,
+        2.9,
+        3.6,
+        218.5
+      ]
+    },
+    {
+      "id": "wardha",
+      "name": "Wardha River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/wardha.geojson",
+      "lengthKmInMaharashtra": 453.5,
+      "parts": 32,
+      "gapsKm": [
+        2.3,
+        2.4,
+        2.6,
+        2.7,
+        2.9
+      ]
+    },
+    {
+      "id": "erai",
+      "name": "Erai River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "indrayani",
+      "name": "Indrayani River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/indrayani.geojson",
+      "lengthKmInMaharashtra": 106.5,
+      "parts": 7,
+      "gapsKm": [
+        2.5,
+        60.2
+      ]
+    },
+    {
+      "id": "pawana",
+      "name": "Pawana (Pavana) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/krishna.geojson",
+      "lengthKmInMaharashtra": 321.0,
+      "parts": 7,
+      "gapsKm": [
+        180.3
+      ]
+    },
+    {
+      "id": "penganga",
+      "name": "Penganga (Painganga) River",
+      "confidence": "low",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/penganga.geojson",
+      "lengthKmInMaharashtra": 679.4,
+      "parts": 3,
+      "gapsKm": [
+        36.4,
+        303.7
+      ]
+    },
+    {
+      "id": "tapi",
+      "name": "Tapi (Tapti) River",
+      "confidence": "low",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/tapi.geojson",
+      "lengthKmInMaharashtra": 270.5,
+      "parts": 44,
+      "gapsKm": [
+        2.4,
+        70.8,
+        252.8
+      ]
+    },
+    {
+      "id": "ghod",
+      "name": "Ghod River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/ghod.geojson",
+      "lengthKmInMaharashtra": 182.6,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "kanhan",
+      "name": "Kanhan River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/kanhan.geojson",
+      "lengthKmInMaharashtra": 123.7,
+      "parts": 2,
+      "gapsKm": [
+        2.2,
+        3.1,
+        84.0
+      ]
+    },
+    {
+      "id": "kolar",
+      "name": "Kolar River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "mor",
+      "name": "Mor River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "patalganga",
+      "name": "Patalganga River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/patalganga.geojson",
+      "lengthKmInMaharashtra": 57.9,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "pedhi",
+      "name": "Pedhi River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "purna_tapi",
+      "name": "Purna (Tapi) River",
+      "confidence": "duplicate",
+      "reviewed": false,
+      "status": "skipped: duplicate"
+    },
+    {
+      "id": "urmodi",
+      "name": "Urmodi River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "venna",
+      "name": "Venna River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "waghur",
+      "name": "Waghur (Vaghur) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "wena",
+      "name": "Wena (Vena) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "panchganga",
+      "name": "Panchganga River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "ulhas",
+      "name": "Ulhas River",
+      "confidence": "high",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/ulhas.geojson",
+      "lengthKmInMaharashtra": 154.5,
+      "parts": 2,
+      "gapsKm": [
+        81.3
+      ]
+    },
+    {
+      "id": "bindusara",
+      "name": "Bindusara River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "bori",
+      "name": "Bori River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "chandrabhaga",
+      "name": "Chandrabhaga (Pandharpur Stretch)",
+      "confidence": "low",
+      "reviewed": false,
+      "status": "skipped: no part inside Maharashtra"
+    },
+    {
+      "id": "darna",
+      "name": "Darna River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "girna",
+      "name": "Girna River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/girna.geojson",
+      "lengthKmInMaharashtra": 329.6,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "hiwara",
+      "name": "Hiwara River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "koyna",
+      "name": "Koyna River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/koyna.geojson",
+      "lengthKmInMaharashtra": 158.1,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "pelhar",
+      "name": "Pelhar River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "sina",
+      "name": "Sina River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/sina.geojson",
+      "lengthKmInMaharashtra": 308.3,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "titur",
+      "name": "Titur River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "vaitarna",
+      "name": "Vaitarna River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "vashishti",
+      "name": "Vashishti River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "amba",
+      "name": "Amba River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "bhatsa",
+      "name": "Bhatsa River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "burai",
+      "name": "Burai (Buray) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "gomai",
+      "name": "Gomai River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "kan",
+      "name": "Kan River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "manjara",
+      "name": "Manjara (Manjra) River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/manjara.geojson",
+      "lengthKmInMaharashtra": 269.6,
+      "parts": 17,
+      "gapsKm": [
+        2.3,
+        2.6,
+        2.8,
+        3.0,
+        4.1,
+        6.2,
+        6.3,
+        172.2
+      ]
+    },
+    {
+      "id": "panzara",
+      "name": "Panzara (Panjhra) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "rangavali",
+      "name": "Rangavali River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "savitri",
+      "name": "Savitri River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "surya",
+      "name": "Surya River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "tansa",
+      "name": "Tansa River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "narmada",
+      "name": "Narmada River (Maharashtra Border)",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/narmada.geojson",
+      "lengthKmInMaharashtra": 33.4,
+      "parts": 12,
+      "gapsKm": [
+        3.0,
+        3.1,
+        3.4,
+        3.7,
+        4.0,
+        4.2,
+        4.4,
+        7.1,
+        10.8
+      ]
+    },
+    {
+      "id": "aner",
+      "name": "Aner River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "arunavati",
+      "name": "Arunavati River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "damanganga",
+      "name": "Daman Ganga River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/damanganga.geojson",
+      "lengthKmInMaharashtra": 71.8,
+      "parts": 25,
+      "gapsKm": []
+    },
+    {
+      "id": "dudhganga",
+      "name": "Dudhganga River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "dudhna",
+      "name": "Dudhna River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "gad",
+      "name": "Gad River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "hiranyakeshi",
+      "name": "Hiranyakeshi River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/hiranyakeshi.geojson",
+      "lengthKmInMaharashtra": 99.6,
+      "parts": 3,
+      "gapsKm": [
+        2.0,
+        2.2,
+        3.4,
+        57.9
+      ]
+    },
+    {
+      "id": "jagbudi",
+      "name": "Jagbudi River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "kadva",
+      "name": "Kadva River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "kajali",
+      "name": "Kajali (Kajvi) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "karli",
+      "name": "Karli River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "man_river",
+      "name": "Man River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "pench",
+      "name": "Pench River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/pench.geojson",
+      "lengthKmInMaharashtra": 58.5,
+      "parts": 5,
+      "gapsKm": [
+        5.0,
+        43.0
+      ]
+    },
+    {
+      "id": "pranhita",
+      "name": "Pranhita River",
+      "confidence": "medium",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/pranhita.geojson",
+      "lengthKmInMaharashtra": 115.2,
+      "parts": 5,
+      "gapsKm": [
+        36.8,
+        37.5
+      ]
+    },
+    {
+      "id": "pravara",
+      "name": "Pravara River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/pravara.geojson",
+      "lengthKmInMaharashtra": 223.6,
+      "parts": 1,
+      "gapsKm": []
+    },
+    {
+      "id": "purna_marathwada",
+      "name": "Purna (Marathwada) River",
+      "confidence": "duplicate",
+      "reviewed": false,
+      "status": "skipped: duplicate"
+    },
+    {
+      "id": "shastri",
+      "name": "Shastri River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "sindphana",
+      "name": "Sindphana River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "terekhol",
+      "name": "Terekhol (Tiracol) River",
+      "confidence": "nominatim",
+      "reviewed": false,
+      "status": "ok",
+      "file": "data/rivers/terekhol.geojson",
+      "lengthKmInMaharashtra": 62.1,
+      "parts": 29,
+      "gapsKm": [
+        31.2
+      ]
+    },
+    {
+      "id": "vedganga",
+      "name": "Vedganga River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    },
+    {
+      "id": "warna",
+      "name": "Warna (Varna) River",
+      "confidence": "unresolved",
+      "reviewed": false,
+      "status": "skipped: unresolved"
+    }
+  ]
+}
