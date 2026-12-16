@@ -1,0 +1,11 @@
+{
+  "name": "maharashtra-river-atlas",
+  "private": true,
+  "description": "Static map of Maharashtra rivers. No build step; these scripts only check data.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/validate-data.mjs",
+    "audit": "node scripts/validate-data.mjs --write"
+  },
+  "engines": { "node": ">=18" }
+}

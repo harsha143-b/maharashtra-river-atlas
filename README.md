@@ -31,6 +31,13 @@ An open, zero-cost public civic web portal mapping **all 79 Government of Mahara
 
 ---
 
+## Data Pipeline & Checks
+- River geometry can be rebuilt from OpenStreetMap with `pipeline/build_rivers.py` (see `docs/DATA_PIPELINE.md`).
+- `npm run check` validates the data; CI runs it on every pull request. `npm run audit` writes `docs/data-audit.md`.
+- Map data © OpenStreetMap contributors, available under the Open Database License (ODbL).
+
+---
+
 ## Project Structure
 - `index.html` — Public portal shell & modals (Gov Standards, Methodology, RTI Notice, Open Data)
 - `styles.css` — Decluttered light editorial civic design system
