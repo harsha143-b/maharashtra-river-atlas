@@ -11,3 +11,8 @@ desktop.ini
 *.log
 *.tmp
 node_modules/
+
+# Pipeline
+.venv/
+__pycache__/
+pipeline/.cache/
