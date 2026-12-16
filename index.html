@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharashtra River Atlas — All 79 Government-Recognized Rivers (WRD &amp; MPCB)</title>
+  <meta
+    name="description"
+    content="Open public map of all 79 Government of Maharashtra recognized rivers across all 5 WRD basins (Godavari, Krishna, Tapi, Konkan, Narmada) showing satellite-visible drains, tributaries, and official CPCB/MPCB water quality."
+  />
+
+  <!-- Zero-Cost Open-Source Map Engine: Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <!-- Clean Editorial Public Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="basemap-atlas">
+  <!-- Full-Bleed Unobstructed Map Canvas -->
+  <main id="map" role="application" aria-label="Interactive Map of Maharashtra's Top 10 Rivers"></main>
+
+  <!-- Calm, Uncluttered Public Top Navigation Bar -->
+  <header class="site-header">
+    <a href="#all" id="brandHomeLink" class="brand" aria-label="Maharashtra River Atlas Home">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
+          <path d="M3 18C7 18 8 10 13 10C18 10 18 19 23 19C24.5 19 25.5 18 26 17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="13" cy="10" r="2.2" fill="#e11d48"/>
+          <circle cx="22.5" cy="19" r="2.2" fill="#0ea5e9"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong class="brand-name">Maharashtra River Atlas</strong>
+        <span class="brand-tag">Public Civic Registry</span>
+      </span>
+    </a>
+
+    <!-- Unified Clean Omnibox Search -->
+    <div class="omnibox">
+      <span class="omnibox-icon" aria-hidden="true">&#8981;</span>
+      <input
+        id="globalSearch"
+        type="search"
+        placeholder="Search 79 rivers, city, nalla, or MPCB…"
+        autocomplete="off"
+        aria-label="Search rivers, drains, cities, or PCB stations"
+      />
+      <kbd class="omnibox-kbd" aria-hidden="true">/</kbd>
+    </div>
+
+    <!-- Minimal Public Navigation Actions -->
+    <nav class="site-nav" aria-label="Primary actions">
+      <button id="standardsNavBtn" class="nav-link">Gov Standards</button>
+      <button id="aboutNavBtn" class="nav-link">Methodology</button>
+      <button id="exportNavBtn" class="nav-link">Open Data</button>
+      <button id="reportDrainBtn" class="cta-btn">+ Report Drain</button>
+    </nav>
+  </header>
+
+  <!-- Field Capture Banner (Appears ONLY when reporting a drain) -->
+  <div id="pinBanner" class="floating-toast hidden" role="status">
+    <span><strong>Report a Drain:</strong> Click the exact riverbank location on the map (switch to Satellite HD for precision).</span>
+    <button id="cancelPinModeBtn" class="toast-btn">Cancel</button>
+  </div>
+
+  <!-- Single Clean Collapsible Floating Explorer Card -->
+  <aside id="explorerCard" class="explorer-card" aria-label="River explorer panel">
+    <button id="collapseCardBtn" class="collapse-handle" title="Collapse or expand explorer" aria-label="Toggle explorer panel">
+      <span id="collapseIcon">&#8249;</span>
+    </button>
+    <div id="cardContent" class="card-content">
+      <!-- Progressive Disclosure views rendered cleanly by app.js -->
+    </div>
+  </aside>
+
+  <!-- Contextual Bottom River Spine (HIDDEN in Statewide View; slides up ONLY inside a selected river!) -->
+  <section id="riverSpineDock" class="spine-dock hidden" aria-label="Selected river schematic spine">
+    <div class="spine-head">
+      <div class="spine-head-left">
+        <span id="spineTitle" class="spine-title">RIVER SPINE</span>
+        <span id="spineSub" class="spine-sub">Upstream &rarr; Downstream</span>
+      </div>
+      <div class="spine-legend">
+        <span><i class="dot-sat"></i> Satellite-Visible</span>
+        <span><i class="dot-other"></i> Documentary / Field</span>
+        <span><i class="dot-pcb"></i> MPCB Station</span>
+      </div>
+    </div>
+    <div class="spine-scroll" id="spineScroll">
+      <div class="spine-track" id="spineTrack"></div>
+    </div>
+  </section>
+
+  <!-- Minimal Bottom-Right Map Control Cluster (Apple Maps / Mapbox Anti-Clutter Pattern) -->
+  <div class="map-controls-cluster">
+    <!-- Floating Layers & Basemap Popover (Hidden until clicked!) -->
+    <div id="layersPopover" class="layers-popover hidden" role="dialog" aria-label="Map style and layers">
+      <div class="pop-section">
+        <div class="pop-label">Map Style (100% Free)</div>
+        <div class="style-grid">
+          <button class="style-opt active" data-lens="atlas">
+            <span class="swatch swatch-atlas"></span>
+            <span>Clean Atlas</span>
+          </button>
+          <button class="style-opt" data-lens="satellite">
+            <span class="swatch swatch-sat"></span>
+            <span>Satellite HD</span>
+          </button>
+          <button class="style-opt" data-lens="sentinel">
+            <span class="swatch swatch-sen"></span>
+            <span>Sentinel-2</span>
+          </button>
+          <button class="style-opt" data-lens="dark">
+            <span class="swatch swatch-dark"></span>
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pop-divider"></div>
+
+      <div class="pop-section">
+        <div class="pop-label">Map Layers</div>
+        <label class="toggle-row">
+          <span class="toggle-name"><i class="dot-sat"></i> Satellite-Visible Nallas</span>
+          <input type="checkbox" id="chkSatDrains" checked />
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-name"><i class="dot-other"></i> Documentary / Field Drains</span>
+          <input type="checkbox" id="chkOtherDrains" checked />
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-name"><i class="line-trib"></i> Tributaries</span>
+          <input type="checkbox" id="chkTribs" checked />
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-name"><i class="dot-pcb"></i> MPCB Health Stations</span>
+          <input type="checkbox" id="chkPcb" checked />
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-name">Place Labels (Satellite)</span>
+          <input type="checkbox" id="chkPlaceLabels" checked />
+        </label>
+      </div>
+    </div>
+
+    <!-- Compact Visible Pill Controls -->
+    <div class="control-pills">
+      <button id="layersToggleBtn" class="map-pill" aria-expanded="false" aria-controls="layersPopover">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+          <path d="M10 3L2.5 7L10 11L17.5 7L10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M2.5 10.5L10 14.5L17.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.5 14L10 18L17.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Map &amp; Layers</span>
+      </button>
+
+      <div class="zoom-pill" role="group" aria-label="Zoom controls">
+        <button id="zoomInBtn" class="z-btn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="zoomOutBtn" class="z-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button id="resetStateBtn" class="z-btn z-reset" title="Reset to All Maharashtra" aria-label="Reset view">MH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Official Government Water Quality Standards (CPCB A–E & Priority I–V) -->
+  <div id="standardsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="standardsTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">STATUTORY BENCHMARKS &middot; CPCB / MoEFCC</span>
+          <h2 id="standardsTitle">Government-Approved River Health Parameters</h2>
+        </div>
+        <button class="modal-close" data-close-modal="standardsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="standardsBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Public Methodology, Sources & Legal Fair-Reporting Notice -->
+  <div id="aboutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">TRANSPARENCY &amp; OPEN DATA</span>
+          <h2 id="aboutTitle">Methodology, Data Sources &amp; Public Notice</h2>
+        </div>
+        <button class="modal-close" data-close-modal="aboutModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="prose">
+          <strong>Maharashtra River Atlas</strong> is an open, zero-cost public civic registry covering all <strong>79 Government of Maharashtra recognized rivers</strong> across the <strong>5 official Water Resources Department (WRD) river basins</strong> and all <strong>MPCB/CPCB Polluted River Stretches (NGT OA 673/2018)</strong>.
+        </p>
+
+        <div class="info-box">
+          <h4>How We Differentiate Drainage Points (Cartographic Honesty)</h4>
+          <ul>
+            <li><i class="dot-sat"></i> <strong>Satellite-Visible &amp; Mapped Online (Solid Beacon):</strong> Physical stream, khadi, and nalla mouths verified at 0.0 m river confluence precision from OpenStreetMap satellite hydrography and inspectable at 17x zoom on Esri World Imagery.</li>
+            <li><i class="dot-other"></i> <strong>Other · Documentary / Field-Verify (Hollow Dashed Ring):</strong> Urban municipal, STP, or industrial stretches documented in CPCB / MPCB River Action Plans where exact subsurface culvert mouths are concealed under ghats, roads, or tree canopy and require on-ground GPS verification.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h4>Official &amp; Open Data Sources</h4>
+          <ul>
+            <li><strong>River Health &amp; Station Data:</strong> Central Pollution Control Board (CPCB) Polluted River Stretches &amp; Designated Best Use (Classes A–E), and Maharashtra Pollution Control Board (MPCB) NWMP / SWMP station disclosures.</li>
+            <li><strong>Hydrography &amp; Satellite Imagery:</strong> OpenStreetMap contributors (ODbL), Esri World Imagery &amp; Light/Dark Gray Canvas, and EOX Copernicus Sentinel-2 Cloudless — zero paid APIs.</li>
+            <li><strong>Fair-Reporting Standard:</strong> Entries cite institutional drain custodians (Municipal Corporations, Councils, Gram Panchayats, MIDC) and official PCB stretches rather than unverified allegations against private individuals.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RTI / MPCB Grievance Generator -->
+  <div id="rtiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rtiTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">CITIZEN ACCOUNTABILITY TOOL</span>
+          <h2 id="rtiTitle">Draft RTI / MPCB Public Record Notice</h2>
+        </div>
+        <button class="modal-close" data-close-modal="rtiModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="prose" style="margin-bottom:10px;">Factual, non-defamatory template requesting official custodian confirmation, STP interception status, and latest MPCB lab readings:</p>
+        <textarea id="rtiText" class="rti-area" rows="13" readonly></textarea>
+        <div class="modal-actions">
+          <button id="copyRtiBtn" class="btn-primary">Copy Notice Text</button>
+          <button class="btn-secondary" data-close-modal="rtiModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Open Data Export -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker">ZERO-COST OPEN CIVIC DATA</span>
+          <h2 id="exportTitle">Download Maharashtra River Dataset</h2>
+        </div>
+        <button class="modal-close" data-close-modal="exportModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="prose" style="margin-bottom:14px;">Export all mapped drainage points across all 10 rivers (with explicit <code>satellite_visible</code> vs. <code>other_documentary</code> classification) plus any field pins you submitted.</p>
+        <div class="export-row">
+          <button id="downloadGeoJsonBtn" class="btn-primary">Download GeoJSON (.geojson)</button>
+          <button id="downloadCsvBtn" class="btn-secondary">Download CSV Audit Sheet</button>
+        </div>
+        <div class="export-foot">
+          <button id="clearUserPinsBtn" class="btn-text-danger">Clear my browser-saved field pins</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
